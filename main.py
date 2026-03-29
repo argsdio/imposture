@@ -1,9 +1,9 @@
 """
-posture_analyzer.py
+main.py
 -------------------
 Webcam/laptop-camera posture grader using modern MediaPipe (0.10.13+).
 
-Camera note: input is rotated 90° CCW from the webcam, so every frame is
+Camera note: input is rotated 90° CCW from the webcam (due to the placement in the top hat), so every frame is
 corrected with cv2.ROTATE_90_CLOCKWISE before any processing or display.
 
 Features:
@@ -17,14 +17,6 @@ Features:
   - Phone tracker: alert if phone visible >= 5s in any 10s window,
     with a running violation count.
 
-Setup:
-    pip install mediapipe opencv-python numpy
-
-    curl -o pose_landmarker.task https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task
-    curl -o object_detector.tflite https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/latest/efficientdet_lite0.tflite
-
-Usage:
-    python posture_analyzer.py
 """
 
 import cv2
